@@ -1,0 +1,20 @@
+# Optional: spin up PostgreSQL locally without installing it natively.
+#   docker compose up -d
+# Connection string for server/.env then:
+#   DATABASE_URL="postgresql://postgres:postgres@localhost:5432/kanban?schema=public"
+services:
+  db:
+    image: postgres:16
+    container_name: kanban-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: kanban
+    ports:
+      - '5432:5432'
+    volumes:
+      - kanban_pgdata:/var/lib/postgresql/data
+
+volumes:
+  kanban_pgdata:
